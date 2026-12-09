@@ -1,0 +1,14 @@
+torch
+torchvision
+numpy
+scipy
+Pillow
+opencv-python
+Cython
+matplotlib
+yacs
+tqdm
+python-json-logger
+tensorboard
+PyYAML
+ninja

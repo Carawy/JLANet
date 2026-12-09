@@ -1,0 +1,131 @@
+DATALOADER:
+  NUM_WORKERS: 2
+  TEST_NUM_WORKERS: 2
+  PERSISTENT_WORKERS: true
+  PIN_MEMORY: true
+  PREFETCH_FACTOR: 2
+  RUNTIME_PROFILE: jlanet_final
+DATASETS:
+  AUGMENTATION: 5
+  DISTANCE_TH: 0.02
+  IMAGE:
+    HEIGHT: 512
+    PIXEL_MEAN:
+      - 109.73
+      - 103.832
+      - 98.681
+    PIXEL_STD:
+      - 22.275
+      - 22.124
+      - 23.229
+    TO_255: true
+    WIDTH: 512
+  NUM_STATIC_NEGATIVE_LINES: 40
+  NUM_STATIC_POSITIVE_LINES: 300
+  TARGET:
+    HEIGHT: 128
+    WIDTH: 128
+  TEST:
+    - york_test
+  TRAIN:
+    - wireframe_train
+  VAL:
+    - wireframe_test
+ENCODER:
+  ANG_TH: 0.0
+  BACKGROUND_WEIGHT: 0.0
+  DIS_TH: 2
+  NUM_STATIC_NEG_LINES: 0
+  NUM_STATIC_POS_LINES: 300
+MODEL:
+  DEVICE: cuda
+  FOCAL_LOSS:
+    ALPHA: -1.0
+    GAMMA: 0.0
+  HEAD_SIZE:
+    - - 3
+    - - 1
+    - - 1
+    - - 2
+    - - 2
+  LOI_POOLING:
+    ACTIVATION: ReLU
+    DIM_EDGE_FEATURE: 4
+    DIM_FC: 128
+    DIM_JUNCTION_FEATURE: 128
+    LAYER_NORM: false
+    NUM_POINTS: 32
+    TYPE: softmax
+    USE_ADAPTIVE_SAMPLING: false
+    USE_INIT_LINES: true
+  LOSS_WEIGHTING_METHOD: fixed
+  LOSS_WEIGHTS:
+    loss_aux: 1.0
+    loss_dis: 1.0
+    loss_jloc: 8.0
+    loss_joff: 0.5
+    loss_lineness: 1.0
+    loss_md: 1.0
+    loss_neg: 1.0
+    loss_pos: 1.0
+    loss_res: 1.0
+  NAME: PointLine
+  OUT_FEATURE_CHANNELS: 256
+  PARSING_HEAD:
+    DIM_FC: 1024
+    DIM_LOI: 128
+    J2L_THRESHOLD: 10.0
+    JMATCH_THRESHOLD: 1.5
+    JUNCTION_HM_THRESHOLD: 0.008
+    MATCHING_STRATEGY: junction
+    MAX_DISTANCE: 5.0
+    N_DYN_JUNC: 300
+    N_DYN_NEGL: 40
+    N_DYN_OTHR: 0
+    N_DYN_OTHR2: 300
+    N_DYN_POSL: 300
+    N_OUT_JUNC: 250
+    N_OUT_LINE: 2500
+    N_PTS0: 32
+    N_PTS1: 8
+    N_STC_NEGL: 40
+    N_STC_POSL: 300
+    USE_RESIDUAL: 1
+  SCALE: 1.0
+  USE_HR_JUNCTION: false
+  USE_LEARNABLE_THRESHOLDS: false
+  USE_LINE_HEATMAP: false
+  WEIGHTS: ""
+  JLANET:
+    GATE_LAYOUT:
+      - se
+      - jla
+      - jla
+    JUNCTION_BRANCH: conv3x3
+    LINE_BRANCH: conv7x7
+    BASE_CHANNELS: 128
+    STEM_CHANNELS: 32
+    JL_REDUCTION: 4
+    USE_STRIP_POOLING: true
+    USE_BOUNDARY_ENHANCEMENT: true
+    USE_ASPP: true
+    USE_CBAM: true
+    USE_DEEP_SUPERVISION: false
+MODELING_PATH: ihawp-v2
+OUTPUT_DIR: outputs/jlanet
+SOLVER:
+  AMSGRAD: true
+  BACKBONE_LR_FACTOR: 1.0
+  BASE_LR: 0.0004
+  BIAS_LR_FACTOR: 1
+  CHECKPOINT_PERIOD: 1
+  GAMMA: 0.2
+  IMS_PER_BATCH: 6
+  MAX_EPOCH: 40
+  MOMENTUM: 0.9
+  OPTIMIZER: ADAM
+  STEPS:
+    - 35
+  WEIGHT_DECAY: 0.0001
+  WEIGHT_DECAY_BIAS: 0
+VAL_INTERVAL: 1
